@@ -9,7 +9,7 @@
     "zh-Hans": "Telegram",
     "zh-Hant": "Telegram"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "Telegram channels and chats on the panel: the latest posts of public channels (deal channels such as Chollometro, news, announcements) and, with a bot of yours, the messages of the groups and chats it is in. Filtered by your keywords, with the price picked out and a QR code to open the post on your phone; a post with a word you watch for can take the screen.",
     "es": "Canales y chats de Telegram en el panel: las últimas publicaciones de canales públicos (canales de chollos como Chollometro, noticias, avisos) y, con un bot tuyo, los mensajes de los grupos y chats donde está. Filtrados por tus palabras clave, con el precio destacado y un código QR para abrir la publicación en el móvil; una publicación con una palabra que vigilas puede ocupar la pantalla.",

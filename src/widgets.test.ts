@@ -12,7 +12,9 @@ import assert from 'node:assert/strict';
 import { renderWidget, tapWidget, widgetState } from '@kiosko/sdk/testing';
 import { parseChannelPage } from './channel.ts';
 import { demoData } from './demo.ts';
-import { latest, layoutOf } from './latest.ts';
+import { current, cycleIndex, latest, latestOptions, layoutOf, redrawEvery } from './latest.ts';
+import { defaultsOf } from '@kiosko/sdk';
+import { ordered } from './pick.ts';
 import { list } from './list.ts';
 import { BOT_AT, botChats, chollometro, dataOf, paintEverything, plain, src } from './paint-cases.ts';
 import { decodePicture } from './qr-decode.ts';
@@ -80,6 +82,48 @@ test('a channel’s picture, decoded in fetch, painted in its place', async () =
   assert.deepEqual([red, green, blue], [0xf5, 0xc5, 0x18]);
   // Without it (not downloaded yet), the words take the room.
   assert.equal(renderWidget(latest, { size, sources: src(d), now: NOW, data: { photos: {} } }).error, undefined);
+});
+
+test('going through the newest few: one per step on the wall clock’s beat, a whole step each; a fresh watched one stays; a tap goes on from the one shown', async () => {
+  const d = chollometro();
+  const step = 60_000;
+  const o = { ...defaultsOf(latestOptions), cycle: 3, cycleMs: step };
+  const t0 = Math.ceil(NOW / (3 * step)) * 3 * step; // a beat where the first one's turn begins
+  const list = ordered(d, o, t0);
+  assert.ok(list.length > 3);
+  const shown = (now: number, opts = o) => current(ordered(d, opts, now), undefined, opts, now)!.m.key;
+  assert.deepEqual([0, 1, 2, 3].map((k) => shown(t0 + k * step)), [list[0]!.key, list[1]!.key, list[2]!.key, list[0]!.key]);
+  assert.equal(shown(t0 + step - 1), list[0]!.key, 'the same all through its step');
+  assert.equal(shown(t0 + step), list[1]!.key);
+  // 1, the default: always the newest.
+  const one = { ...o, cycle: 1 };
+  assert.deepEqual([0, 1, 2].map((k) => shown(t0 + k * step, one)), [list[0]!.key, list[0]!.key, list[0]!.key]);
+  // Fewer messages than it would go through: round those.
+  assert.equal(cycleIndex(list.slice(0, 2), o, t0 + 2 * step), 0);
+  // A tile shared with another widget, turns of 30 s: a step of 1 min brings the next one each time its turn comes back.
+  const turns = [0, 2, 4, 6].map((k) => shown(t0 + k * 30_000 + 1_000));
+  assert.deepEqual(turns, [list[0]!.key, list[1]!.key, list[2]!.key, list[0]!.key]);
+  // A tap goes on from the one shown; after the last, back to the clock's turn.
+  assert.deepEqual(await tapWidget(latest, { fx: 0.5, fy: 0.5 }, { sources: src(d), now: t0 + step, options: o }), { view: { key: list[2]!.key } });
+  // What it paints is the one shown, with its picture's place (and its counter on a touch screen).
+  const painted = renderWidget(latest, { sources: src(d), now: t0 + step, options: o, touch: true, size: { w: 800, h: 300 } }).texts;
+  assert.ok(painted.includes(`2/${list.length}`), painted.join(' | '));
+  // The demo's watched deal, fresh: it stays, whatever the clock.
+  const demo = demoData(NOW);
+  const watched = ordered(demo, o, NOW)[0]!;
+  assert.ok(watched.watched);
+  assert.deepEqual([0, 1, 2].map((k) => current(ordered(demo, o, NOW), undefined, o, NOW + k * step)!.m.key), [watched.key, watched.key, watched.key]);
+});
+
+test('it repaints each minute, and on every change when it goes through several', () => {
+  assert.equal(redrawEvery({ cycle: 1, cycleMs: 15_000 }), 60_000);
+  assert.equal(redrawEvery({ cycle: 5, cycleMs: 15_000 }), 15_000);
+  assert.equal(redrawEvery({ cycle: 5, cycleMs: 60_000 }), 60_000);
+  assert.equal(redrawEvery({ cycle: 5, cycleMs: 45_000 }), 15_000);
+  assert.equal(redrawEvery({ cycle: 5, cycleMs: 120_000 }), 60_000);
+  // A step that shares no round beat with the minute: its own step, never every second.
+  assert.equal(redrawEvery({ cycle: 5, cycleMs: 61_000 }), 61_000);
+  assert.equal(redrawEvery({ cycle: 5, cycleMs: 7_000 }), 7_000);
 });
 
 test('taps: the big one shows the next, and after the last the newest again; the list opens a row and closes it', async () => {

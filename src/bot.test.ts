@@ -57,7 +57,7 @@ test('the request: POST with the plugin’s name, only messages and posts asked 
   const got = await api.call<unknown[]>('getUpdates', { limit: 100, timeout: 0, allowed_updates: ALLOWED_UPDATES });
   assert.equal(got.length, 5);
   assert.equal(bot.calls[0]!.url, `https://api.telegram.org/bot${TOKEN}/getUpdates`);
-  assert.match(bot.calls[0]!.agent ?? '', /^kiosko-plugin-telegram\/0\.1\.0 Kiosko \(\+https:\/\/kioskolcd\.dev\)$/);
+  assert.match(bot.calls[0]!.agent ?? '', /^kiosko-plugin-telegram\/\d+\.\d+\.\d+ Kiosko \(\+https:\/\/kioskolcd\.dev\)$/);
   assert.deepEqual(bot.calls[0]!.body.allowed_updates, ['message', 'edited_message', 'channel_post', 'edited_channel_post']);
   const bytes = await api.download('photos/file_7.jpg', 1_000_000);
   assert.ok(bytes.length > 100);
