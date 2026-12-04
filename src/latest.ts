@@ -6,7 +6,7 @@
  */
 import { defineWidget, t, type Image } from '@kiosko/sdk';
 import { cardLayout, paintCard, paintMessage, photoBox, type CardOptions } from './card.ts';
-import { dataOf, emptyText } from './draw.ts';
+import { dataOf, emptyText, inkInside } from './draw.ts';
 import { demoData } from './demo.ts';
 import { L } from './i18n.ts';
 import { loadPhoto } from './photos.ts';
@@ -80,7 +80,8 @@ export const latest = defineWidget<typeof latestOptions, LatestData, { key: stri
     }
     return { photos };
   },
-  render(g, ctx) {
+  render(g, base) {
+    const ctx = inkInside(base);
     const o = ctx.options as LatestOptions;
     const data = dataOf(ctx.sources);
     const list = ordered(data, o, ctx.now);

@@ -10,59 +10,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderWidget, tapWidget, widgetState } from '@kiosko/sdk/testing';
-import { keptFromMessage, messageOf } from './bot.ts';
 import { parseChannelPage } from './channel.ts';
-import { MIN_PX } from './draw.ts';
+import { demoData } from './demo.ts';
 import { latest, layoutOf } from './latest.ts';
 import { list } from './list.ts';
+import { BOT_AT, botChats, chollometro, dataOf, paintEverything, plain, src } from './paint-cases.ts';
 import { decodePicture } from './qr-decode.ts';
-import { SOURCE } from './source.ts';
-import { LOCALES, MIN, NOW, PAGES, SIZES, assertPaintsWell, loadPicture, paint, photoPng, updates } from './test-helpers.ts';
-import type { Kept, Message, TelegramData } from './types.ts';
-import { demoData } from './demo.ts';
-
-const plain = ({ text: _t, fileId: _f, ...m }: Kept): Message => m;
-const dataOf = (messages: Message[], more: Partial<TelegramData> = {}): TelegramData => ({ messages: [...messages].sort((a, b) => b.at - a.at), chats: [], problems: [], configured: true, at: NOW, ...more });
-const chollometro = () => dataOf(parseChannelPage(PAGES.chollometro!, 'chollometro')!.messages.map(plain));
-const botChats = () => {
-  const byKey = new Map<string, Message>();
-  for (const u of updates()) {
-    const got = messageOf(u)!;
-    const k = keptFromMessage(got.m, got.edited)!;
-    byKey.set(k.key, plain(k));
-  }
-  return dataOf([...byKey.values()]);
-};
-const src = (d: TelegramData) => ({ [SOURCE]: d });
-const BOT_AT = Math.max(...botChats().messages.map((m) => m.at)) + 10 * MIN;
-
-/** Every state each widget is painted in. */
-function states(locale: string): [string, Record<string, unknown>, Record<string, unknown>, unknown?][] {
-  const demo = src(demoData(NOW, locale));
-  return [
-    ['demo', demo, {}],
-    ['chollometro', src(chollometro()), {}],
-    ['chollometro, sold out shown', src(chollometro()), { hideSoldOut: false }, { key: 'chollometro/90341' }],
-    ['bot chats', src(botChats()), { hideSoldOut: false }],
-    ['a tap’s message', demo, {}, { key: `${demoData(NOW, locale).messages[3]!.key}` }],
-    ['the free one', demo, {}, { key: `${demoData(NOW, locale).messages[4]!.key}` }],
-    ['not set up', src(dataOf([], { configured: false })), {}],
-    ['a problem', src(dataOf([], { problems: [{ what: 'kiosko_no_such_channel_8812', code: 'not-public', message: '' }] })), {}],
-    ['nothing passes', src(chollometro()), { chats: ['nobody'] }],
-    ['nothing watched', demo, { onlyWatched: true, chats: ['!*'] }],
-    ['no data yet', {}, {}],
-  ];
-}
+import { MIN, NOW, PAGES, loadPicture, photoPng } from './test-helpers.ts';
 
 test('every widget paints at 10 sizes × 5 languages, in every state: no throwing, nothing outside its box, no text under 11 px', () => {
-  for (const w of [latest, list])
-    for (const locale of LOCALES)
-      for (const [name, sources, options, view] of states(locale))
-        for (const size of SIZES)
-          for (const touch of [false, true]) {
-            const r = paint(w, sources, { size, locale, options, view, touch, now: name === 'bot chats' ? BOT_AT : NOW, data: { photos: {} } });
-            assertPaintsWell(r, `${w.id} ${name} ${size.w}x${size.h} ${locale}${touch ? ' touch' : ''}`, MIN_PX);
-          }
+  assert.deepEqual(paintEverything(), []);
 });
 
 const decode = async (r: ReturnType<typeof renderWidget>) => decodePicture(r.png());

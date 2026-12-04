@@ -34,6 +34,99 @@ export function clipped(g: Graphics, box: Box, paint: () => void): void {
   }
 }
 
+/** How far a character's ink reaches left of where it starts, right of where the next one starts, above and below the baseline, in px. */
+interface Ink {
+  left: number;
+  right: number;
+  ascent: number;
+  descent: number;
+}
+const inks = new Map<string, Ink>();
+/** Forgets what was measured: for a font registered again under the same name (as the kit's `clearTextCache`). */
+export const clearInkCache = () => inks.clear();
+function inkOf(g: Graphics, ch: string, font: string): Ink {
+  const key = `${font}\n${ch}`;
+  let ink = inks.get(key);
+  if (!ink) {
+    if (g.font !== font) g.font = font;
+    const t = g.measureText(ch);
+    ink = {
+      left: Math.max(0, t.actualBoundingBoxLeft || 0),
+      right: Math.max(0, (t.actualBoundingBoxRight || 0) - t.width),
+      ascent: Math.max(0, t.actualBoundingBoxAscent || 0),
+      descent: Math.max(0, t.actualBoundingBoxDescent || 0),
+    };
+    if (inks.size > 20_000) inks.clear();
+    inks.set(key, ink);
+  }
+  return ink;
+}
+
+/**
+ * How far to move a text so its ink stays between two edges: `lo` is the
+ * least that keeps its start inside (negative: room to spare), `hi` the most
+ * that keeps its end inside. Not at all when it is inside; when it can't fit
+ * whole, its start (where it is read from) stays inside.
+ */
+const nudge = (lo: number, hi: number): number => (lo <= 0 && hi >= 0 ? 0 : lo > 0 ? lo : Math.max(hi, lo));
+
+/**
+ * The context with a drawing kit whose texts keep their ink inside the box.
+ * The layout places text by its advance, from the box's edges; but a font's
+ * glyphs can reach out of it (DejaVu Sans's «€» and «T» left of where they
+ * start, an italic's last letter right of its end, an accent above), and
+ * which font paints depends on the system: the tests and a panel on macOS
+ * or Windows may not paint with Kiosko's own fonts. So lines are cut and
+ * wrapped to fit by their ink, not only their advance, and a text whose
+ * ink would still cross an edge of the box is moved in by as much, a pixel
+ * or two.
+ */
+export function inkInside(ctx: Ctx): Ctx {
+  const { kit, box } = ctx;
+  type Opts = Parameters<typeof kit.drawTracked>[4];
+  const fontOf = (o: Opts) => `${o.size}px "${o.family ?? ctx.theme.fonts.sans}"`;
+  /** Its ink's width: the advance, and what the first character reaches left and the last right. */
+  const inkWidth = (g: Graphics, text: string, o: Opts) => {
+    const chars = [...text];
+    if (!chars.length) return 0;
+    return inkOf(g, chars[0]!, fontOf(o)).left + kit.measureTracked(g, text, o) + inkOf(g, chars.at(-1)!, fontOf(o)).right;
+  };
+  /** Fitted again, narrower by what the ink reaches past `maxW`, until it fits (a few tries; usually one). */
+  const fitInk = <T>(fit: (w: number) => T, widest: (got: T) => number, maxW: number): T => {
+    let got = fit(maxW);
+    for (let w = maxW, i = 0; i < 3; i++) {
+      const over = widest(got) - maxW;
+      if (over <= 0 || w - Math.ceil(over) <= 0) break;
+      w -= Math.ceil(over);
+      got = fit(w);
+    }
+    return got;
+  };
+  const truncate: typeof kit.truncate = (g, text, maxW, o) => fitInk((w) => kit.truncate(g, text, w, o), (t) => inkWidth(g, t, o), maxW);
+  const wrapLines: typeof kit.wrapLines = (g, text, maxW, maxLines, o) =>
+    fitInk((w) => kit.wrapLines(g, text, w, maxLines, o), (lines) => Math.max(0, ...lines.map((l) => inkWidth(g, l, o))), maxW);
+  const drawTracked: typeof kit.drawTracked = (g, text, x, y, o) => {
+    const chars = [...text];
+    if (!chars.length) return kit.drawTracked(g, text, x, y, o);
+    const font = fontOf(o);
+    const total = kit.measureTracked(g, text, o);
+    const start = o.align === 'right' ? x - total : o.align === 'center' ? x - total / 2 : x;
+    const left = start - inkOf(g, chars[0]!, font).left;
+    const right = start + total + inkOf(g, chars.at(-1)!, font).right;
+    let ascent = 0;
+    let descent = 0;
+    for (const ch of new Set(chars)) {
+      const ink = inkOf(g, ch, font);
+      ascent = Math.max(ascent, ink.ascent);
+      descent = Math.max(descent, ink.descent);
+    }
+    const dx = nudge(Math.ceil(box.x - left), Math.floor(box.x + box.w - right));
+    const dy = nudge(Math.ceil(box.y - y + ascent), Math.floor(box.y + box.h - y - descent));
+    return kit.drawTracked(g, text, x + dx, y + dy, o);
+  };
+  return { ...ctx, kit: { ...kit, drawTracked, truncate, wrapLines } };
+}
+
 export const widthOf = (ctx: Pick<Ctx, 'kit'>, g: Graphics, text: string, font: Font) => ctx.kit.measureTracked(g, text, font);
 
 /** The largest size, up to `font.size`, at which `text` fits in `maxW` (never under `min`). */

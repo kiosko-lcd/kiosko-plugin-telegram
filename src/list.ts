@@ -6,7 +6,7 @@
  */
 import { defineWidget, drawMore, listLayout, listOptions, t, type Graphics } from '@kiosko/sdk';
 import { paintCard, paintMessage } from './card.ts';
-import { clamp, dataOf, emptyText, lineHeight, metaText, MIN_PX, priceText, strike, titleOf, wasText, widthOf, type Box, type Ctx } from './draw.ts';
+import { clamp, dataOf, emptyText, inkInside, lineHeight, metaText, MIN_PX, priceText, strike, titleOf, wasText, widthOf, type Box, type Ctx } from './draw.ts';
 import { demoData } from './demo.ts';
 import { L } from './i18n.ts';
 import { pickFields, shownMessages, type PickOptions } from './pick.ts';
@@ -117,7 +117,8 @@ export const list = defineWidget<typeof listWidgetOptions, undefined, { key: str
   size: { min: { w: 200, h: 80 }, preferred: { w: 480, h: 300 } },
   sources: [SOURCE],
   options: listWidgetOptions,
-  render(g, ctx) {
+  render(g, base) {
+    const ctx = inkInside(base);
     const o = ctx.options as ListOpts;
     const data = dataOf(ctx.sources);
     const items = shownMessages(data, o);
