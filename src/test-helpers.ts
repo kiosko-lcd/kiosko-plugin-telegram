@@ -4,7 +4,6 @@
  * a cache folder per test, and a light painter that records every text with
  * its size and counts the pixels painted outside the box.
  */
-import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -179,12 +178,4 @@ export function paint(
     for (let i = 3; i < px.length; i += 4) if (px[i]! > 24) outside++;
   }
   return { texts, outside, error, said: texts.map((t) => t.text).join(' ') };
-}
-
-/** Painted without throwing, nothing outside its box, some text, none under `min` px. */
-export function assertPaintsWell(r: ReturnType<typeof paint>, where: string, min: number): void {
-  assert.equal(r.error, undefined, where);
-  assert.equal(r.outside, 0, `${where}: ${r.texts.map((x) => `${x.text}@${x.size}`).join(' | ')}`);
-  assert.ok(r.texts.length > 0, `${where} paints text`);
-  assert.deepEqual(r.texts.filter((x) => x.size < min), [], where);
 }

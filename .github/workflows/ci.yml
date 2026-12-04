@@ -34,6 +34,16 @@ jobs:
         working-directory: kiosko
       - run: npm run dev:link
         working-directory: kiosko
+      # jsQR, the tests' QR decoder (a devDependency), is this plugin's only package of its own:
+      # unpacked into its node_modules, the rest still comes from ../kiosko's.
+      - name: Test-only dependencies
+        shell: bash
+        run: |
+          mkdir -p node_modules/jsqr
+          cd node_modules/jsqr
+          npm pack jsqr@1.4.0 --silent
+          tar -xzf jsqr-1.4.0.tgz --strip-components=1
+          rm jsqr-1.4.0.tgz
       - run: npm run check
       - run: npm test
       - run: npm run build

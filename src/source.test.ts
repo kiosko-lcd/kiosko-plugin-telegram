@@ -28,6 +28,8 @@ beforeEach(() => {
 afterEach(() => done());
 
 const opts = (o: Partial<MessagesOptions> = {}): MessagesOptions => ({ channels: [], botToken: '', botChats: [], keywords: [], watchWords: [], maxAgeMs: 2 * 24 * HOUR, ...o });
+/** Files have POSIX modes everywhere but on Windows, where `mode` only says read-only or not. */
+const POSIX_MODES = process.platform !== 'win32';
 const allFiles = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? allFiles(join(d, e.name)) : [join(d, e.name)]));
 
 test('a channel: its posts newest first, plain data for the widgets, the channel for the editor’s lists', async () => {
@@ -40,9 +42,9 @@ test('a channel: its posts newest first, plain data for the widgets, the channel
   assert.ok(d.messages.every((m) => !('text' in m) && !('fileId' in m) && !m.watched));
   assert.deepEqual(d.chats, [{ value: 'chollometro', label: 'Chollometro', via: 'channel' }]);
   assert.deepEqual([d.problems, d.configured, d.at], [[], true, NOW]);
-  // Kept in the cache folder, readable by the user alone.
+  // Kept in the cache folder, readable by the user alone (where files have POSIX modes: not on Windows).
   const file = join(dir, 'channels', 'chollometro.json');
-  assert.equal(statSync(file).mode & 0o777, 0o600);
+  if (POSIX_MODES) assert.equal(statSync(file).mode & 0o777, 0o600);
 });
 
 test('politeness: a channel asked at most every five minutes, whatever the interval; once for every profile; again after a restart only when due', async () => {
@@ -174,7 +176,7 @@ test('the bot: its chats’ messages, an edit replacing its message, updates con
   for (const text of [JSON.stringify([d, later, fam]), log.join('\n'), JSON.stringify(bot.calls.map((c) => c.body)), ...allFiles(dir).map((f) => f + (f.endsWith('.json') ? readFileSync(f, 'utf8') : ''))]) {
     assert.ok(!text.includes(TOKEN) && !text.includes(TOKEN.split(':')[1]!), 'no token');
   }
-  for (const f of allFiles(dir)) assert.equal(statSync(f).mode & 0o077, 0, `${f} readable by the user alone`);
+  if (POSIX_MODES) for (const f of allFiles(dir)) assert.equal(statSync(f).mode & 0o077, 0, `${f} readable by the user alone`);
 });
 
 test('the bot’s problems: a bad token, a webhook, another reader, a 429 respected; said without the token', async () => {
