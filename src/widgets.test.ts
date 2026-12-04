@@ -84,14 +84,14 @@ test('what the big one says: headline, price in the accent colour, the one befor
   const en = renderWidget(latest, { size: { w: 800, h: 300 } }).texts.join(' ');
   for (const s of ['ASUS Vivobook 16 laptop', '$549', '$799', '-31%', '16" WUXGA screen', 'Deal Hunters · 18 min ago']) assert.ok(en.includes(s), `${s} in: ${en}`);
   const es = renderWidget(latest, { size: { w: 800, h: 300 }, locale: 'es' }).texts.join(' ');
-  for (const s of ['Portátil ASUS', '549€', '799€', '-31%', 'Cazachollos']) assert.ok(es.includes(s), `${s} in: ${es}`);
+  for (const s of ['Portátil ASUS', '549\u00a0€', '799\u00a0€', '-31\u00a0%', 'Cazachollos']) assert.ok(es.includes(s), `${s} in: ${es}`);
   const lego = (locale: string) => renderWidget(latest, { locale, view: { key: demoData(NOW, locale).messages[3]!.key } }).texts;
   assert.ok(lego('en').includes('from $9.99'));
   assert.ok(lego('zh-Hans').includes('¥79起'));
   assert.ok(renderWidget(latest, { view: { key: 'dealhunters/4800' } }).texts.includes('Free'));
   // A real deal; one gone, when shown.
   const real = renderWidget(latest, { sources: src(chollometro()), now: NOW, locale: 'es', size: { w: 800, h: 300 } }).texts;
-  for (const s of ['Portátil gaming ASUS A16', '899€', '1449€', '-38%', 'Chollometro · hace 10 min']) assert.ok(real.includes(s), `${s} in: ${real.join(' | ')}`);
+  for (const s of ['Portátil gaming ASUS A16', '899\u00a0€', '1449\u00a0€', '-38\u00a0%', 'Chollometro · hace 10 min']) assert.ok(real.includes(s), `${s} in: ${real.join(' | ')}`);
   const gone = renderWidget(latest, { sources: src(chollometro()), now: NOW, locale: 'es', options: { hideSoldOut: false }, view: { key: 'chollometro/90341' } }).texts;
   assert.ok(gone.includes('Agotado'));
   // A group's message: who wrote it; a poll: what it is.

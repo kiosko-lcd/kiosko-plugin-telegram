@@ -7,7 +7,7 @@
  * price alone.
  */
 import type { Graphics, Image } from '@kiosko/sdk';
-import { clamp, containRect, discountText, drawCover, drawDemoPhoto, fitText, lineHeight, metaText, MIN_PX, priceText, strike, T, titleOf, widthOf, type Box, type Ctx } from './draw.ts';
+import { clamp, containRect, discountText, drawCover, drawDemoPhoto, fitText, lineHeight, metaText, MIN_PX, priceText, strike, T, titleOf, wasText, widthOf, type Box, type Ctx } from './draw.ts';
 import { drawQr, planQr, type QrPlan } from './qr.ts';
 import type { Message } from './types.ts';
 
@@ -206,8 +206,8 @@ function paintPrice(g: Graphics, ctx: Ctx, m: Message, x: number, y: number, w: 
   const c = theme.colors;
   const fam = theme.fonts;
   const price = priceText(ctx, m);
-  const was = m.was && !m.free ? m.was.text : null;
-  const off = discountText(m);
+  const was = m.free ? null : wasText(ctx, m);
+  const off = discountText(ctx, m);
   const gone = m.soldOut ? ctx.t(T.soldOut) : null;
   const font = { size: max, family: fam.sansBold };
   const size = price ? fitText(ctx, g, price, Math.max(20, w * (was || off || gone ? 0.62 : 1)), font, MIN_PX + 2) : max;

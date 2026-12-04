@@ -6,14 +6,15 @@
  * five minutes whatever the interval; the bot through the Bot API.
  */
 import * as sdk from '@kiosko/sdk';
-import { defineSource, matchFilter, t, type Alert } from '@kiosko/sdk';
+import { defineSource, matchFilter, t, type Alert, type Localized } from '@kiosko/sdk';
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { botApi, BotError, tokenOk, type BotApi } from './bot.ts';
 import { channelRef } from './channel.ts';
 import { discountOf } from './deal.ts';
 import { demoData } from './demo.ts';
-import { L } from './i18n.ts';
+import { L, LANGUAGES } from './i18n.ts';
+import { money, percentOff } from './money.ts';
 import { parseKeywords, passes, watched } from './keywords.ts';
 import { botState, channelState, http, photoDir, photoFile, prunePhotos, saveBot, type StoreEnv } from './store.ts';
 import type { ChatInfo, Kept, Message, Problem, TelegramData } from './types.ts';
@@ -216,12 +217,12 @@ async function fetchBotPhotos(bot: { token: string; api: BotApi; st: Awaited<Ret
   if (changed) await saveBot(bot.token, bot.st, env.cacheDir);
 }
 
-/** The price line of an alert: `329€ · -27%`, or free. */
-function priceLine(m: Message): string | undefined {
-  if (m.free) return undefined;
-  if (!m.price) return undefined;
+/** The price line of an alert, in each language: `329 € (449 €) · -27 %`; none for a free one or one without a price. */
+function priceLine(m: Message): Localized | undefined {
+  if (m.free || !m.price) return undefined;
   const off = discountOf(m);
-  return `${m.from ? '≥ ' : ''}${m.price.text}${m.was ? ` (${m.was.text})` : ''}${off ? ` · -${off}%` : ''}`;
+  const line = (locale: string) => `${m.from ? '≥ ' : ''}${money(locale, m.price!)}${m.was ? ` (${money(locale, m.was)})` : ''}${off ? ` · ${percentOff(locale, off)}` : ''}`;
+  return { en: line('en'), ...Object.fromEntries(LANGUAGES.map((l) => [l, line(l)])) };
 }
 
 const BOT_GROUP = L('Bot chats', 'Chats del bot', 'Chats des Bots', '机器人聊天', '機器人聊天');

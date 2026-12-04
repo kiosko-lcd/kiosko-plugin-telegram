@@ -32,6 +32,27 @@ export function parseNumber(s: string): number {
   return parseFloat(parts.join('.'));
 }
 
+/**
+ * The currency a sign or code names. `$` alone is taken as US dollars and
+ * `¥` as Chinese yuan (`円` is the Japanese one); `kr` could be three, so
+ * it says none.
+ */
+const CURRENCIES: [RegExp, string][] = [
+  [/^(?:€|eur|euros?)$/i, 'EUR'],
+  [/^(?:us\$|usd|\$)$/i, 'USD'],
+  [/^(?:£|gbp)$/i, 'GBP'],
+  [/^hk\$$/i, 'HKD'],
+  [/^nt\$$/i, 'TWD'],
+  [/^(?:¥|￥|元|rmb|cny)$/i, 'CNY'],
+  [/^(?:円|jpy)$/i, 'JPY'],
+  [/^₩$/, 'KRW'],
+  [/^₹$/, 'INR'],
+  [/^chf$/i, 'CHF'],
+  [/^zł$/i, 'PLN'],
+  [/^kč$/i, 'CZK'],
+];
+export const currencyOf = (sign: string | undefined): string | undefined => (sign ? CURRENCIES.find(([re]) => re.test(sign.trim()))?.[1] : undefined);
+
 type Role = 'now' | 'from' | 'was' | 'save' | null;
 
 /** What the words just before a figure say it is. Folded text (lowercase, no accents). */
@@ -64,7 +85,8 @@ export function amounts(text: string, struck: readonly string[] = []): Found[] {
     if (!Number.isFinite(value)) continue;
     const written = tidy(m[0]);
     const inStrike = struck.some((s) => s.includes(written));
-    out.push({ text: written, value, role: inStrike ? 'was' : roleOf(text.slice(0, m.index)), index: m.index! });
+    const currency = currencyOf(m[1] ?? m[3]);
+    out.push({ text: written, value, ...(currency ? { currency } : {}), role: inStrike ? 'was' : roleOf(text.slice(0, m.index)), index: m.index! });
   }
   return out;
 }
@@ -85,7 +107,8 @@ export function pricesOf(title: string, plain: string, struck: readonly string[]
     // The old price: in the headline, or anywhere in the message after it.
     const rest = text === plain ? all : amounts(plain, struck);
     const was = rest.find((a) => a.role === 'was' && a.value > price.value);
-    return { price: { text: price.text, value: price.value }, ...(was ? { was: { text: was.text, value: was.value } } : {}), ...(price.role === 'from' ? { from: true } : {}) };
+    const plainPrice = (a: Found): Price => ({ text: a.text, value: a.value, ...(a.currency ? { currency: a.currency } : {}) });
+    return { price: plainPrice(price), ...(was ? { was: plainPrice(was) } : {}), ...(price.role === 'from' ? { from: true } : {}) };
   }
   return {};
 }

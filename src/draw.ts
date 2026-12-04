@@ -5,6 +5,7 @@
  */
 import type { Graphics, Image, Localized, RenderContext } from '@kiosko/sdk';
 import { discountOf } from './deal.ts';
+import { money, percentOff } from './money.ts';
 import { L } from './i18n.ts';
 import { SOURCE } from './source.ts';
 import type { Media, Message, Problem, TelegramData } from './types.ts';
@@ -72,18 +73,22 @@ const MEDIA: Record<Media, Localized> = {
 /** What a message is called on the panel: its headline, or what it carries. */
 export const titleOf = (ctx: Pick<Ctx, 't'>, m: Message) => m.title || m.detail || ctx.t(MEDIA[m.media ?? 'other']);
 
-/** The price as shown: `549€`, `from 9,99€` (`¥79起`), `Free`; null with none. */
+/** The price as shown, in the reader's language: `549 €`, `desde 9,99 €` (`¥79起`), `Gratis`; null with none. */
 export function priceText(ctx: Pick<Ctx, 't' | 'locale'>, m: Message): string | null {
   if (m.free && !m.price) return ctx.t(T.free);
   if (!m.price) return null;
-  if (!m.from) return m.price.text;
-  return /^zh/i.test(ctx.locale) ? `${m.price.text}${ctx.t(T.from)}` : `${ctx.t(T.from)} ${m.price.text}`;
+  const p = money(ctx.locale, m.price);
+  if (!m.from) return p;
+  return /^zh/i.test(ctx.locale) ? `${p}${ctx.t(T.from)}` : `${ctx.t(T.from)} ${p}`;
 }
 
-/** `-38%`, when the old price is known. */
-export const discountText = (m: Message) => {
+/** The price before, written as the price is. */
+export const wasText = (ctx: Pick<Ctx, 'locale'>, m: Message): string | null => (m.was ? money(ctx.locale, m.was) : null);
+
+/** `-38 %` (`-38%` in English), when the old price is known. */
+export const discountText = (ctx: Pick<Ctx, 'locale'>, m: Message) => {
   const d = discountOf(m);
-  return d && d > 0 && d < 100 ? `-${d}%` : null;
+  return d && d > 0 && d < 100 ? percentOff(ctx.locale, d) : null;
 };
 
 /** Where a message comes from and when: `Chollometro · 5 min ago`, the sender first in a group. */
@@ -120,7 +125,8 @@ export function emptyText(ctx: Pick<Ctx, 't'>, data: TelegramData | undefined, o
 /** A line through a text drawn at (x, baseline y) `w` wide: an old price. */
 export function strike(g: Graphics, x: number, y: number, w: number, size: number, color: string): void {
   g.fillStyle = color;
-  g.fillRect(Math.round(x), Math.round(y - size * 0.32), Math.round(w), Math.max(1, Math.round(size / 12)));
+  const x0 = Math.round(x);
+  g.fillRect(x0, Math.round(y - size * 0.32), Math.round(x + w) - x0, Math.max(1, Math.round(size / 12)));
 }
 
 /** A picture cropped to fill the box, kept centred (a little above the middle for tall ones, where faces and products are). */

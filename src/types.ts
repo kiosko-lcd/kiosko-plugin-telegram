@@ -5,6 +5,8 @@ export interface Price {
   /** As written, spaces tidied: `49,99€`, `$19.99`, `32.887€`. */
   text: string;
   value: number;
+  /** Its currency (ISO 4217: `EUR`, `USD`), from the sign or code written; none when the sign doesn't say (`kr`). */
+  currency?: string;
 }
 
 /** What a message is about, worked out from its text (see deal.ts). */

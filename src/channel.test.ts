@@ -38,8 +38,8 @@ test('Chollometro’s page: twelve deals, each with its headline, price, price b
   }
   const laptop = page.messages.find((m) => m.key === 'chollometro/90351')!;
   assert.equal(laptop.title, 'Portátil gaming ASUS A16');
-  assert.deepEqual(laptop.price, { text: '899€', value: 899 });
-  assert.deepEqual(laptop.was, { text: '1449€', value: 1449 });
+  assert.deepEqual(laptop.price, { text: '899€', value: 899, currency: 'EUR' });
+  assert.deepEqual(laptop.was, { text: '1449€', value: 1449, currency: 'EUR' });
   assert.match(laptop.detail ?? '', /^Pantalla 16" WUXGA a 144 Hz/);
   assert.equal(laptop.link, 'https://chollo.to/h2yxg');
   assert.equal(laptop.at, Date.parse('2026-12-04T15:42:11Z'));

@@ -41,12 +41,12 @@ test('numbers as Spain, Germany, Britain and the US write them', () => {
 
 test('prices: the one asked, the one before (PVP, antes, struck), «desde»; product numbers are not prices', () => {
   const p = (title: string, plain = title, struck: string[] = []) => pricesOf(title, plain, struck);
-  assert.deepEqual(p('Auriculares Sony solo 49,99€', 'Auriculares Sony solo 49,99€\n(PVP: 89€)'), { price: { text: '49,99€', value: 49.99 }, was: { text: '89€', value: 89 } });
-  assert.deepEqual(p('SSD 2 TB por 99€', 'SSD 2 TB por 99€\nAntes 149€'), { price: { text: '99€', value: 99 }, was: { text: '149€', value: 149 } });
-  assert.deepEqual(p('Robot $179', 'Robot $179 was $329.99'), { price: { text: '$179', value: 179 }, was: { text: '$329.99', value: 329.99 } });
-  assert.deepEqual(p('Kopfhörer für 248 €', 'Kopfhörer für 248 €\nstatt 399,99 €'), { price: { text: '248 €', value: 248 }, was: { text: '399,99 €', value: 399.99 } });
-  assert.deepEqual(p('Zapatillas 39€', 'Zapatillas 39€ 59€', ['59€']), { price: { text: '39€', value: 39 }, was: { text: '59€', value: 59 } });
-  assert.deepEqual(p('Recopilación de juegos', 'Recopilación de juegos\nsolo desde 5€'), { price: { text: '5€', value: 5 }, from: true });
+  assert.deepEqual(p('Auriculares Sony solo 49,99€', 'Auriculares Sony solo 49,99€\n(PVP: 89€)'), { price: { text: '49,99€', value: 49.99, currency: 'EUR' }, was: { text: '89€', value: 89, currency: 'EUR' } });
+  assert.deepEqual(p('SSD 2 TB por 99€', 'SSD 2 TB por 99€\nAntes 149€'), { price: { text: '99€', value: 99, currency: 'EUR' }, was: { text: '149€', value: 149, currency: 'EUR' } });
+  assert.deepEqual(p('Robot $179', 'Robot $179 was $329.99'), { price: { text: '$179', value: 179, currency: 'USD' }, was: { text: '$329.99', value: 329.99, currency: 'USD' } });
+  assert.deepEqual(p('Kopfhörer für 248 €', 'Kopfhörer für 248 €\nstatt 399,99 €'), { price: { text: '248 €', value: 248, currency: 'EUR' }, was: { text: '399,99 €', value: 399.99, currency: 'EUR' } });
+  assert.deepEqual(p('Zapatillas 39€', 'Zapatillas 39€ 59€', ['59€']), { price: { text: '39€', value: 39, currency: 'EUR' }, was: { text: '59€', value: 59, currency: 'EUR' } });
+  assert.deepEqual(p('Recopilación de juegos', 'Recopilación de juegos\nsolo desde 5€'), { price: { text: '5€', value: 5, currency: 'EUR' }, from: true });
   // A «before» lower than the price is not a before (a coupon, a shipping cost).
   assert.equal(p('Monitor 199€', 'Monitor 199€\nantes 9€').was, undefined);
   // Product names with numbers: no currency, no price.

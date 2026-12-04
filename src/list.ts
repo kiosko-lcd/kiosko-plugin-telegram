@@ -6,7 +6,7 @@
  */
 import { defineWidget, drawMore, listLayout, listOptions, t, type Graphics } from '@kiosko/sdk';
 import { paintCard, paintMessage } from './card.ts';
-import { clamp, dataOf, emptyText, lineHeight, metaText, MIN_PX, priceText, strike, titleOf, widthOf, type Box, type Ctx } from './draw.ts';
+import { clamp, dataOf, emptyText, lineHeight, metaText, MIN_PX, priceText, strike, titleOf, wasText, widthOf, type Box, type Ctx } from './draw.ts';
 import { demoData } from './demo.ts';
 import { L } from './i18n.ts';
 import { pickFields, shownMessages, type PickOptions } from './pick.ts';
@@ -89,8 +89,9 @@ function twoLines(g: Graphics, ctx: Ctx, m: Message, row: Box, size: number, det
     const pw = kit.drawTracked(g, price, cx, y2, { ...bold, color: m.soldOut ? c.inkFaint : c.accent });
     if (m.soldOut) strike(g, cx, y2, pw, detail, c.inkFaint);
     cx += pw + detail * 0.6;
-    if (m.was && !m.soldOut && widthOf(ctx, g, m.was.text, plain) < x + w - cx - detail * 6) {
-      const ww = kit.drawTracked(g, m.was.text, cx, y2, { ...plain, color: c.inkDim });
+    const was = m.soldOut ? null : wasText(ctx, m);
+    if (was && widthOf(ctx, g, was, plain) < x + w - cx - detail * 6) {
+      const ww = kit.drawTracked(g, was, cx, y2, { ...plain, color: c.inkDim });
       strike(g, cx, y2, ww, detail, c.inkDim);
       cx += ww + detail * 0.6;
     }

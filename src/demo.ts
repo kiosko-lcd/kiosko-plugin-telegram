@@ -20,10 +20,11 @@ interface DemoDeal {
 type Lang = 'en' | 'es' | 'de' | 'zh-Hans' | 'zh-Hant';
 
 /** The channel and its deals, in each language: the same six, each market's way of writing prices. */
-const DEMO: Record<Lang, { channel: string; handle: string; deals: DemoDeal[] }> = {
+const DEMO: Record<Lang, { channel: string; handle: string; currency: string; deals: DemoDeal[] }> = {
   en: {
     channel: 'Deal Hunters',
     handle: 'dealhunters',
+    currency: 'USD',
     deals: [
       { title: 'Sony WH-1000XM5 wireless headphones', detail: 'Noise cancelling, 30 h of battery, multipoint Bluetooth; black.', price: '$248', was: '$399.99', photo: 'demo:headphones' },
       { title: 'ASUS Vivobook 16 laptop, Ryzen 7, 16 GB, 1 TB SSD', detail: '16" WUXGA screen, backlit keyboard, Windows 11.', price: '$549', was: '$799', photo: 'demo:laptop' },
@@ -36,6 +37,7 @@ const DEMO: Record<Lang, { channel: string; handle: string; deals: DemoDeal[] }>
   es: {
     channel: 'Cazachollos',
     handle: 'cazachollos',
+    currency: 'EUR',
     deals: [
       { title: 'Auriculares inalámbricos Sony WH-1000XM5', detail: 'Cancelación de ruido, 30 h de batería, Bluetooth multipunto; negros.', price: '248€', was: '399,99€', photo: 'demo:headphones' },
       { title: 'Portátil ASUS Vivobook 16, Ryzen 7, 16 GB, SSD 1 TB', detail: 'Pantalla 16" WUXGA, teclado retroiluminado y Windows 11.', price: '549€', was: '799€', photo: 'demo:laptop' },
@@ -48,6 +50,7 @@ const DEMO: Record<Lang, { channel: string; handle: string; deals: DemoDeal[] }>
   de: {
     channel: 'Schnäppchenjäger',
     handle: 'schnaeppchenjaeger',
+    currency: 'EUR',
     deals: [
       { title: 'Sony WH-1000XM5 kabellose Kopfhörer', detail: 'Geräuschunterdrückung, 30 h Akku, Multipoint-Bluetooth; schwarz.', price: '248 €', was: '399,99 €', photo: 'demo:headphones' },
       { title: 'ASUS Vivobook 16 Laptop, Ryzen 7, 16 GB, 1 TB SSD', detail: '16"-WUXGA-Display, beleuchtete Tastatur, Windows 11.', price: '549 €', was: '799 €', photo: 'demo:laptop' },
@@ -60,6 +63,7 @@ const DEMO: Record<Lang, { channel: string; handle: string; deals: DemoDeal[] }>
   'zh-Hans': {
     channel: '好价情报',
     handle: 'haojiaqingbao',
+    currency: 'CNY',
     deals: [
       { title: '索尼 WH-1000XM5 无线降噪耳机', detail: '主动降噪，30 小时续航，蓝牙多点连接，黑色。', price: '¥1799', was: '¥2999', photo: 'demo:headphones' },
       { title: '华硕无畏 16 笔记本，锐龙 7，16 GB，1 TB 固态', detail: '16 英寸 WUXGA 屏，背光键盘，Windows 11。', price: '¥3999', was: '¥5299', photo: 'demo:laptop' },
@@ -72,6 +76,7 @@ const DEMO: Record<Lang, { channel: string; handle: string; deals: DemoDeal[] }>
   'zh-Hant': {
     channel: '好康情報',
     handle: 'haokangqingbao',
+    currency: 'TWD',
     deals: [
       { title: 'Sony WH-1000XM5 無線降噪耳機', detail: '主動降噪，30 小時續航，藍牙多點連線，黑色。', price: 'NT$7990', was: 'NT$11990', photo: 'demo:headphones' },
       { title: '華碩 Vivobook 16 筆電，Ryzen 7，16 GB，1 TB SSD', detail: '16 吋 WUXGA 螢幕，背光鍵盤，Windows 11。', price: 'NT$18900', was: 'NT$25900', photo: 'demo:laptop' },
@@ -105,8 +110,8 @@ export function demoMessages(now: number, locale = 'en'): Message[] {
       post: `https://t.me/${d.handle}/${id}`,
       title: deal.title,
       detail: deal.detail,
-      ...(deal.price ? { price: { text: deal.price, value: valueOf(deal.price) } } : {}),
-      ...(deal.was ? { was: { text: deal.was, value: valueOf(deal.was) } } : {}),
+      ...(deal.price ? { price: { text: deal.price, value: valueOf(deal.price), currency: d.currency } } : {}),
+      ...(deal.was ? { was: { text: deal.was, value: valueOf(deal.was), currency: d.currency } } : {}),
       ...(deal.from ? { from: true } : {}),
       ...(deal.free ? { free: true } : {}),
       link: `https://example.com/d/${id}`,

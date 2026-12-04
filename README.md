@@ -91,7 +91,7 @@ The latest messages, newest first, a row each: headline, price and how long ago;
 
 It reads every 5 minutes by default; the editor's lists of channels and chats fill in from what it has read. With **profiles** (Settings → Data sources → *Add profile*) you can keep, say, a deals profile and a family one, and each widget picks one; two profiles that read the same channel or the same bot ask Telegram once.
 
-**Prices** are read from the text as deal channels write them: `49,99€`, `$19.99`, `1.449 €`, `¥3999`; the price asked is the first one the words call the price («solo», «por», «desde», «only»…), else the first that isn't a saving («AHORRA 13€») nor the old price («PVP», «antes», «was», struck through); the old one is kept only when higher. A message with no price simply shows none.
+**Prices** are read from the text as deal channels write them: `49,99€`, `$19.99`, `1.449 €`, `¥3999`; the price asked is the first one the words call the price («solo», «por», «desde», «only»…), else the first that isn't a saving («AHORRA 13€») nor the old price («PVP», «antes», «was», struck through); the old one is kept only when higher. A message with no price simply shows none. However the channel wrote them, prices are shown as the panel's language writes them, with their currency (`3,60 €` and `32.887 €` in Spanish, `€3.60` and `€32,887` in English), cents only when the amount has them; a sign that doesn't say which currency (`kr`) is kept as written.
 
 ### Alerts
 

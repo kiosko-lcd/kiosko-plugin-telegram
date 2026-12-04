@@ -129,7 +129,7 @@ test('alerts: a watched message of the last hour, not sold out, at most five, wi
   const alerts = sourceAlerts(messages, { data, now: NOW });
   assert.equal(alerts.length, 1, 'the PSN card is sold out');
   const a = alerts[0]!;
-  assert.deepEqual([a.id, a.title, a.text, a.source, a.level, a.sound, a.icon], ['chollometro/90351', 'Portátil gaming ASUS A16', '899€ (1449€) · -38%', 'Chollometro', 'info', 'chime', 'bell-ring']);
+  assert.deepEqual([a.id, a.title, a.text, a.source, a.level, a.sound, a.icon], ['chollometro/90351', 'Portátil gaming ASUS A16', { en: '€899 (€1,449) · -38%', es: '899\u00a0€ (1449\u00a0€) · -38\u00a0%', de: '899\u00a0€ (1.449\u00a0€) · -38\u00a0%', 'zh-Hans': '€899 (€1,449) · -38%', 'zh-Hant': '€899 (€1,449) · -38%' }, 'Chollometro', 'info', 'chime', 'bell-ring']);
   assert.match(typeof a.detail === 'string' ? a.detail : '', /^Pantalla 16"/);
   assert.deepEqual(alertsOf(data, NOW + 2 * HOUR), []);
   // Watching every one: five at most.
