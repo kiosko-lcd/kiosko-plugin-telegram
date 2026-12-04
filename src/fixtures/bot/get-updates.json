@@ -1,0 +1,218 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "update_id": 805390101,
+      "message": {
+        "message_id": 311,
+        "from": {
+          "id": 111111111,
+          "is_bot": false,
+          "first_name": "Ana",
+          "language_code": "es"
+        },
+        "chat": {
+          "id": -1009876543210,
+          "title": "Familia",
+          "type": "supergroup"
+        },
+        "date": 1796380000,
+        "text": "¿Cenamos a las 9? Traigo pan 🥖"
+      }
+    },
+    {
+      "update_id": 805390102,
+      "channel_post": {
+        "message_id": 57,
+        "sender_chat": {
+          "id": -1001234567890,
+          "title": "Ofertas de casa",
+          "username": "ofertasdecasa_ejemplo",
+          "type": "channel"
+        },
+        "chat": {
+          "id": -1001234567890,
+          "title": "Ofertas de casa",
+          "username": "ofertasdecasa_ejemplo",
+          "type": "channel"
+        },
+        "date": 1796380600,
+        "photo": [
+          {
+            "file_id": "AgACAgQAAxkBAAIBFmZ0exampleSmall",
+            "file_unique_id": "AQADr7c1Gw2s",
+            "file_size": 1385,
+            "width": 90,
+            "height": 67
+          },
+          {
+            "file_id": "AgACAgQAAxkBAAIBFmZ0exampleMedium",
+            "file_unique_id": "AQADr7c1Gw2y",
+            "file_size": 21960,
+            "width": 320,
+            "height": 240
+          },
+          {
+            "file_id": "AgACAgQAAxkBAAIBFmZ0exampleLarge",
+            "file_unique_id": "AQADr7c1Gw2x",
+            "file_size": 74211,
+            "width": 800,
+            "height": 600
+          },
+          {
+            "file_id": "AgACAgQAAxkBAAIBFmZ0exampleXL",
+            "file_unique_id": "AQADr7c1Gw29",
+            "file_size": 160233,
+            "width": 1280,
+            "height": 960
+          }
+        ],
+        "caption": "🔥 Robot aspirador Roborock Q7 por 179€\nAntes 329€ · navegación láser y mapas de varias plantas.\n🛒 https://example.com/oferta/8812?utm_source=telegram&utm_medium=bot",
+        "caption_entities": [
+          {
+            "offset": 3,
+            "length": 36,
+            "type": "bold"
+          },
+          {
+            "offset": 46,
+            "length": 4,
+            "type": "strikethrough"
+          },
+          {
+            "offset": 100,
+            "length": 66,
+            "type": "url"
+          }
+        ]
+      }
+    },
+    {
+      "update_id": 805390103,
+      "message": {
+        "message_id": 12,
+        "from": {
+          "id": 222222222,
+          "is_bot": false,
+          "first_name": "Luis"
+        },
+        "chat": {
+          "id": 222222222,
+          "first_name": "Luis",
+          "type": "private"
+        },
+        "date": 1796380900,
+        "text": "Hola, ¿me avisas del portátil?"
+      }
+    },
+    {
+      "update_id": 805390104,
+      "message": {
+        "message_id": 312,
+        "from": {
+          "id": 111111111,
+          "is_bot": false,
+          "first_name": "Ana"
+        },
+        "chat": {
+          "id": -1009876543210,
+          "title": "Familia",
+          "type": "supergroup"
+        },
+        "date": 1796381200,
+        "poll": {
+          "id": "5012345678901234567",
+          "question": "¿Pizza o tortilla?",
+          "options": [
+            {
+              "text": "Pizza",
+              "voter_count": 0
+            },
+            {
+              "text": "Tortilla",
+              "voter_count": 0
+            }
+          ],
+          "total_voter_count": 0,
+          "is_closed": false,
+          "is_anonymous": true,
+          "type": "regular",
+          "allows_multiple_answers": false
+        }
+      }
+    },
+    {
+      "update_id": 805390105,
+      "edited_channel_post": {
+        "message_id": 57,
+        "sender_chat": {
+          "id": -1001234567890,
+          "title": "Ofertas de casa",
+          "username": "ofertasdecasa_ejemplo",
+          "type": "channel"
+        },
+        "chat": {
+          "id": -1001234567890,
+          "title": "Ofertas de casa",
+          "username": "ofertasdecasa_ejemplo",
+          "type": "channel"
+        },
+        "date": 1796380600,
+        "edit_date": 1796382000,
+        "photo": [
+          {
+            "file_id": "AgACAgQAAxkBAAIBFmZ0exampleSmall",
+            "file_unique_id": "AQADr7c1Gw2s",
+            "file_size": 1385,
+            "width": 90,
+            "height": 67
+          },
+          {
+            "file_id": "AgACAgQAAxkBAAIBFmZ0exampleMedium",
+            "file_unique_id": "AQADr7c1Gw2y",
+            "file_size": 21960,
+            "width": 320,
+            "height": 240
+          },
+          {
+            "file_id": "AgACAgQAAxkBAAIBFmZ0exampleLarge",
+            "file_unique_id": "AQADr7c1Gw2x",
+            "file_size": 74211,
+            "width": 800,
+            "height": 600
+          },
+          {
+            "file_id": "AgACAgQAAxkBAAIBFmZ0exampleXL",
+            "file_unique_id": "AQADr7c1Gw29",
+            "file_size": 160233,
+            "width": 1280,
+            "height": 960
+          }
+        ],
+        "caption": "❌ AGOTADO\n🔥 Robot aspirador Roborock Q7 por 179€\nAntes 329€ · navegación láser y mapas de varias plantas.\n🛒 https://example.com/oferta/8812?utm_source=telegram&utm_medium=bot",
+        "caption_entities": [
+          {
+            "offset": 2,
+            "length": 7,
+            "type": "bold"
+          },
+          {
+            "offset": 13,
+            "length": 36,
+            "type": "bold"
+          },
+          {
+            "offset": 56,
+            "length": 4,
+            "type": "strikethrough"
+          },
+          {
+            "offset": 110,
+            "length": 66,
+            "type": "url"
+          }
+        ]
+      }
+    }
+  ]
+}
