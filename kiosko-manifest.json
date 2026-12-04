@@ -1,0 +1,749 @@
+{
+  "manifest": 1,
+  "id": "telegram",
+  "package": "kiosko-plugin-telegram",
+  "name": {
+    "en": "Telegram",
+    "es": "Telegram",
+    "de": "Telegram",
+    "zh-Hans": "Telegram",
+    "zh-Hant": "Telegram"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Telegram channels and chats on the panel: the latest posts of public channels (deal channels such as Chollometro, news, announcements) and, with a bot of yours, the messages of the groups and chats it is in. Filtered by your keywords, with the price picked out and a QR code to open the post on your phone; a post with a word you watch for can take the screen.",
+    "es": "Canales y chats de Telegram en el panel: las últimas publicaciones de canales públicos (canales de chollos como Chollometro, noticias, avisos) y, con un bot tuyo, los mensajes de los grupos y chats donde está. Filtrados por tus palabras clave, con el precio destacado y un código QR para abrir la publicación en el móvil; una publicación con una palabra que vigilas puede ocupar la pantalla.",
+    "de": "Telegram-Kanäle und -Chats auf dem Panel: die neuesten Beiträge öffentlicher Kanäle (Schnäppchenkanäle wie Chollometro, Nachrichten, Ankündigungen) und, mit einem eigenen Bot, die Nachrichten der Gruppen und Chats, in denen er ist. Nach deinen Stichwörtern gefiltert, mit hervorgehobenem Preis und einem QR-Code, um den Beitrag auf dem Handy zu öffnen; ein Beitrag mit einem beobachteten Wort kann den Bildschirm übernehmen.",
+    "zh-Hans": "在副屏上查看 Telegram 频道和聊天：公开频道的最新帖子（如 Chollometro 等优惠频道、新闻、公告），以及借助你自己的机器人读取其所在群组和聊天的消息。按关键词筛选，突出显示价格，并提供二维码以便在手机上打开；含有关注词的帖子可以占据屏幕。",
+    "zh-Hant": "在面板上查看 Telegram 頻道和聊天：公開頻道的最新貼文（如 Chollometro 等優惠頻道、新聞、公告），以及藉助你自己的機器人讀取其所在群組和聊天的訊息。依關鍵字篩選，突出顯示價格，並提供 QR 碼以便在手機上開啟；含有關注詞的貼文可以佔據螢幕。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-telegram#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-telegram",
+  "icon": "send",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "info"
+  ],
+  "tags": [
+    "telegram",
+    "deals",
+    "qr"
+  ],
+  "permissions": {
+    "network": [
+      "t.me",
+      "cdn1.telesco.pe",
+      "cdn2.telesco.pe",
+      "cdn3.telesco.pe",
+      "cdn4.telesco.pe",
+      "cdn5.telesco.pe",
+      "api.telegram.org"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "telegram/messages: botToken",
+      "risk": [],
+      "secret": true
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "telegram/latest",
+      "name": {
+        "en": "Latest message",
+        "es": "Último mensaje",
+        "de": "Neueste Nachricht",
+        "zh-Hans": "最新消息",
+        "zh-Hant": "最新訊息"
+      },
+      "description": {
+        "en": "The newest message of your channels, big: its picture, the price picked out (and the one before), and a QR code to open it on your phone. One you watch for comes first; a tap shows the next.",
+        "es": "El mensaje más reciente de tus canales, en grande: su foto, el precio destacado (y el de antes) y un código QR para abrirlo en el móvil. Uno que vigilas va primero; un toque enseña el siguiente.",
+        "de": "Die neueste Nachricht deiner Kanäle, groß: ihr Bild, der Preis hervorgehoben (und der vorherige) und ein QR-Code, um sie auf dem Handy zu öffnen. Beobachtetes zuerst; ein Tippen zeigt die nächste.",
+        "zh-Hans": "频道中最新的一条消息，大幅显示：图片、醒目的价格（及原价），以及用手机打开它的二维码。关注的消息优先；轻触显示下一条。",
+        "zh-Hant": "頻道中最新的一則訊息，大幅顯示：圖片、醒目的價格（及原價），以及用手機開啟它的 QR 碼。關注的訊息優先；輕觸顯示下一則。"
+      },
+      "icon": "send",
+      "category": "info",
+      "tags": [
+        "telegram",
+        "deals",
+        "qr"
+      ],
+      "size": {
+        "min": {
+          "w": 200,
+          "h": 80
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "telegram/messages"
+      ],
+      "options": {
+        "default": {
+          "chats": [],
+          "onlyWatched": false,
+          "hideSoldOut": true,
+          "showPhoto": true,
+          "showQr": true,
+          "qrLink": "message"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "chats": {
+            "title": "Channels and chats",
+            "description": "Empty: all of the source’s. Channel names (chollometro) or bot chat titles, comma-separated; * matches anything, a leading ! leaves out.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Channels and chats",
+                "es": "Canales y chats",
+                "de": "Kanäle und Chats",
+                "zh-Hans": "频道和聊天",
+                "zh-Hant": "頻道和聊天"
+              },
+              "help": {
+                "en": "Empty: all of the source’s. Channel names (chollometro) or bot chat titles, comma-separated; * matches anything, a leading ! leaves out.",
+                "es": "Vacío: todos los de la fuente. Nombres de canal (chollometro) o títulos de chats del bot, separados por comas; * vale por cualquier cosa y un ! delante excluye.",
+                "de": "Leer: alle der Datenquelle. Kanalnamen (chollometro) oder Titel von Bot-Chats, durch Kommas getrennt; * steht für beliebigen Text, ein vorangestelltes ! schließt aus.",
+                "zh-Hans": "留空：数据源中的全部。频道名称（chollometro）或机器人聊天标题，用逗号分隔；* 匹配任意内容，开头加 ! 表示排除。",
+                "zh-Hant": "留空：資料來源中的全部。頻道名稱（chollometro）或機器人聊天標題，以逗號分隔；* 可比對任何內容，開頭加 ! 表示排除。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "telegram/messages",
+                "list": "chats"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "telegram/messages",
+                  "list": "chats"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "onlyWatched": {
+            "title": "Only what you watch for",
+            "description": "Only messages with a word of «Tell me about» (Settings → Data sources → Telegram); with none, it passes its turn.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Only what you watch for",
+                "es": "Solo lo que vigilas",
+                "de": "Nur Beobachtetes",
+                "zh-Hans": "仅显示关注的消息",
+                "zh-Hant": "僅顯示關注的訊息"
+              },
+              "help": {
+                "en": "Only messages with a word of «Tell me about» (Settings → Data sources → Telegram); with none, it passes its turn.",
+                "es": "Solo los mensajes con alguna palabra de «Avisarme de» (Ajustes → Fuentes de datos → Telegram); sin ninguno, cede su turno.",
+                "de": "Nur Nachrichten mit einem Wort aus „Melde mir“ (Einstellungen → Datenquellen → Telegram); ohne solche gibt es seinen Platz ab.",
+                "zh-Hans": "仅显示含有“提醒我”中词语的消息（设置 → 数据源 → Telegram）；没有时让出位置。",
+                "zh-Hant": "僅顯示含有「提醒我」中詞語的訊息（設定 → 資料來源 → Telegram）；沒有時讓出位置。"
+              }
+            },
+            "type": "boolean"
+          },
+          "hideSoldOut": {
+            "title": "Hide sold out",
+            "description": "Deals the channel has marked as gone («AGOTADO», «expired», «sold out»).",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Hide sold out",
+                "es": "Ocultar agotados",
+                "de": "Ausverkaufte ausblenden",
+                "zh-Hans": "隐藏已售罄",
+                "zh-Hant": "隱藏已售罄"
+              },
+              "help": {
+                "en": "Deals the channel has marked as gone («AGOTADO», «expired», «sold out»).",
+                "es": "Chollos que el canal ha marcado como terminados («AGOTADO», «expirado», «sold out»).",
+                "de": "Angebote, die der Kanal als beendet markiert hat („ausverkauft“, „abgelaufen“, „AGOTADO“).",
+                "zh-Hans": "频道已标记为结束的优惠（“已售罄”“已过期”“AGOTADO”）。",
+                "zh-Hant": "頻道已標記為結束的優惠（「已售罄」「已過期」「AGOTADO」）。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showPhoto": {
+            "title": "Picture",
+            "description": "The message’s picture, or its video’s or link’s.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Picture",
+                "es": "Foto",
+                "de": "Bild",
+                "zh-Hans": "图片",
+                "zh-Hant": "圖片"
+              },
+              "help": {
+                "en": "The message’s picture, or its video’s or link’s.",
+                "es": "La foto del mensaje, o la de su vídeo o su enlace.",
+                "de": "Das Bild der Nachricht oder das ihres Videos oder Links.",
+                "zh-Hans": "消息的图片，或其视频、链接的预览图。",
+                "zh-Hant": "訊息的圖片，或其影片、連結的預覽圖。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showQr": {
+            "title": "QR code",
+            "description": "To open the message on your phone: point its camera at the panel.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "QR code",
+                "es": "Código QR",
+                "de": "QR-Code",
+                "zh-Hans": "二维码",
+                "zh-Hant": "QR 碼"
+              },
+              "help": {
+                "en": "To open the message on your phone: point its camera at the panel.",
+                "es": "Para abrir el mensaje en el móvil: apunta su cámara al panel.",
+                "de": "Um die Nachricht auf dem Handy zu öffnen: die Kamera aufs Panel richten.",
+                "zh-Hans": "用手机打开该消息：将相机对准面板。",
+                "zh-Hant": "用手機開啟該訊息：將相機對準面板。"
+              }
+            },
+            "type": "boolean"
+          },
+          "qrLink": {
+            "title": "The code opens",
+            "default": "message",
+            "x-ui": {
+              "label": {
+                "en": "The code opens",
+                "es": "El código abre",
+                "de": "Der Code öffnet",
+                "zh-Hans": "二维码打开",
+                "zh-Hant": "QR 碼開啟"
+              },
+              "labels": {
+                "message": {
+                  "en": "The message’s link (the deal, the article)",
+                  "es": "El enlace del mensaje (el chollo, el artículo)",
+                  "de": "Den Link der Nachricht (das Angebot, den Artikel)",
+                  "zh-Hans": "消息中的链接（优惠、文章）",
+                  "zh-Hant": "訊息中的連結（優惠、文章）"
+                },
+                "telegram": {
+                  "en": "The message on Telegram",
+                  "es": "El mensaje en Telegram",
+                  "de": "Die Nachricht in Telegram",
+                  "zh-Hans": "Telegram 中的该消息",
+                  "zh-Hant": "Telegram 中的該訊息"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "message",
+              "telegram"
+            ]
+          }
+        }
+      },
+      "screenshot": "docs/latest.png",
+      "animated": false,
+      "urgent": true
+    },
+    {
+      "type": "telegram/list",
+      "name": {
+        "en": "Messages",
+        "es": "Mensajes",
+        "de": "Nachrichten",
+        "zh-Hans": "消息",
+        "zh-Hant": "訊息"
+      },
+      "description": {
+        "en": "The latest messages of your channels and chats that pass your keywords, newest first, with their price and how long ago; the ones you watch for marked. A tap on one shows it big, with its QR code.",
+        "es": "Los últimos mensajes de tus canales y chats que pasan tus palabras clave, los más nuevos primero, con su precio y cuánto hace; los que vigilas, marcados. Un toque en uno lo enseña en grande, con su código QR.",
+        "de": "Die neuesten Nachrichten deiner Kanäle und Chats, die zu deinen Stichwörtern passen, neueste zuerst, mit Preis und wie lange her; beobachtete markiert. Ein Tippen zeigt eine groß, mit QR-Code.",
+        "zh-Hans": "频道和聊天中符合关键词的最新消息，最新的在前，附价格和发布时间；关注的消息会被标记。轻触某条可放大显示并附二维码。",
+        "zh-Hant": "頻道和聊天中符合關鍵字的最新訊息，最新的在前，附價格和發布時間；關注的訊息會被標記。輕觸某則可放大顯示並附 QR 碼。"
+      },
+      "icon": "messages-square",
+      "category": "info",
+      "tags": [
+        "telegram",
+        "deals"
+      ],
+      "size": {
+        "min": {
+          "w": 200,
+          "h": 80
+        },
+        "preferred": {
+          "w": 480,
+          "h": 300
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "telegram/messages"
+      ],
+      "options": {
+        "default": {
+          "rows": 0,
+          "layout": "auto",
+          "chats": [],
+          "onlyWatched": false,
+          "hideSoldOut": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          },
+          "chats": {
+            "title": "Channels and chats",
+            "description": "Empty: all of the source’s. Channel names (chollometro) or bot chat titles, comma-separated; * matches anything, a leading ! leaves out.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Channels and chats",
+                "es": "Canales y chats",
+                "de": "Kanäle und Chats",
+                "zh-Hans": "频道和聊天",
+                "zh-Hant": "頻道和聊天"
+              },
+              "help": {
+                "en": "Empty: all of the source’s. Channel names (chollometro) or bot chat titles, comma-separated; * matches anything, a leading ! leaves out.",
+                "es": "Vacío: todos los de la fuente. Nombres de canal (chollometro) o títulos de chats del bot, separados por comas; * vale por cualquier cosa y un ! delante excluye.",
+                "de": "Leer: alle der Datenquelle. Kanalnamen (chollometro) oder Titel von Bot-Chats, durch Kommas getrennt; * steht für beliebigen Text, ein vorangestelltes ! schließt aus.",
+                "zh-Hans": "留空：数据源中的全部。频道名称（chollometro）或机器人聊天标题，用逗号分隔；* 匹配任意内容，开头加 ! 表示排除。",
+                "zh-Hant": "留空：資料來源中的全部。頻道名稱（chollometro）或機器人聊天標題，以逗號分隔；* 可比對任何內容，開頭加 ! 表示排除。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "telegram/messages",
+                "list": "chats"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "telegram/messages",
+                  "list": "chats"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "onlyWatched": {
+            "title": "Only what you watch for",
+            "description": "Only messages with a word of «Tell me about» (Settings → Data sources → Telegram); with none, it passes its turn.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Only what you watch for",
+                "es": "Solo lo que vigilas",
+                "de": "Nur Beobachtetes",
+                "zh-Hans": "仅显示关注的消息",
+                "zh-Hant": "僅顯示關注的訊息"
+              },
+              "help": {
+                "en": "Only messages with a word of «Tell me about» (Settings → Data sources → Telegram); with none, it passes its turn.",
+                "es": "Solo los mensajes con alguna palabra de «Avisarme de» (Ajustes → Fuentes de datos → Telegram); sin ninguno, cede su turno.",
+                "de": "Nur Nachrichten mit einem Wort aus „Melde mir“ (Einstellungen → Datenquellen → Telegram); ohne solche gibt es seinen Platz ab.",
+                "zh-Hans": "仅显示含有“提醒我”中词语的消息（设置 → 数据源 → Telegram）；没有时让出位置。",
+                "zh-Hant": "僅顯示含有「提醒我」中詞語的訊息（設定 → 資料來源 → Telegram）；沒有時讓出位置。"
+              }
+            },
+            "type": "boolean"
+          },
+          "hideSoldOut": {
+            "title": "Hide sold out",
+            "description": "Deals the channel has marked as gone («AGOTADO», «expired», «sold out»).",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Hide sold out",
+                "es": "Ocultar agotados",
+                "de": "Ausverkaufte ausblenden",
+                "zh-Hans": "隐藏已售罄",
+                "zh-Hant": "隱藏已售罄"
+              },
+              "help": {
+                "en": "Deals the channel has marked as gone («AGOTADO», «expired», «sold out»).",
+                "es": "Chollos que el canal ha marcado como terminados («AGOTADO», «expirado», «sold out»).",
+                "de": "Angebote, die der Kanal als beendet markiert hat („ausverkauft“, „abgelaufen“, „AGOTADO“).",
+                "zh-Hans": "频道已标记为结束的优惠（“已售罄”“已过期”“AGOTADO”）。",
+                "zh-Hant": "頻道已標記為結束的優惠（「已售罄」「已過期」「AGOTADO」）。"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/list.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [
+    {
+      "type": "telegram/messages",
+      "name": {
+        "en": "Telegram",
+        "es": "Telegram",
+        "de": "Telegram",
+        "zh-Hans": "Telegram",
+        "zh-Hant": "Telegram"
+      },
+      "description": {
+        "en": "The latest messages of public Telegram channels, read from their public web preview with no account, and of the chats a bot of yours is in; kept to your keywords, with the ones you watch for marked and alerted.",
+        "es": "Los últimos mensajes de canales públicos de Telegram, leídos de su vista web pública sin cuenta, y de los chats donde está un bot tuyo; filtrados por tus palabras clave, con los que vigilas marcados y avisados.",
+        "de": "Die neuesten Nachrichten öffentlicher Telegram-Kanäle, ohne Konto aus ihrer öffentlichen Webvorschau gelesen, und der Chats, in denen ein eigener Bot ist; nach deinen Stichwörtern gefiltert, die beobachteten markiert und gemeldet.",
+        "zh-Hans": "公开 Telegram 频道的最新消息（无需账号，从其公开网页预览读取），以及你自己的机器人所在聊天的消息；按你的关键词筛选，关注的消息会被标记并提醒。",
+        "zh-Hant": "公開 Telegram 頻道的最新訊息（無需帳號，從其公開網頁預覽讀取），以及你自己的機器人所在聊天的訊息；依你的關鍵字篩選，關注的訊息會被標記並提醒。"
+      },
+      "polled": true,
+      "intervalMs": 300000,
+      "profiles": true,
+      "options": {
+        "default": {
+          "channels": [],
+          "botToken": "",
+          "botChats": [],
+          "keywords": [],
+          "watchWords": [],
+          "maxAgeMs": 172800000
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "channels": {
+            "title": "Public channels",
+            "description": "Their names or links, comma-separated (chollometro, @chollometro, https://t.me/chollometro). Only public channels: they are read from the page Telegram shows anyone at t.me/s/<name>, with no account, at most every 5 minutes.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Public channels",
+                "es": "Canales públicos",
+                "de": "Öffentliche Kanäle",
+                "zh-Hans": "公开频道",
+                "zh-Hant": "公開頻道"
+              },
+              "help": {
+                "en": "Their names or links, comma-separated (chollometro, @chollometro, https://t.me/chollometro). Only public channels: they are read from the page Telegram shows anyone at t.me/s/<name>, with no account, at most every 5 minutes.",
+                "es": "Sus nombres o enlaces, separados por comas (chollometro, @chollometro, https://t.me/chollometro). Solo canales públicos: se leen de la página que Telegram enseña a cualquiera en t.me/s/<nombre>, sin cuenta, como mucho cada 5 minutos.",
+                "de": "Ihre Namen oder Links, durch Kommas getrennt (chollometro, @chollometro, https://t.me/chollometro). Nur öffentliche Kanäle: Sie werden von der Seite gelesen, die Telegram allen unter t.me/s/<Name> zeigt, ohne Konto, höchstens alle 5 Minuten.",
+                "zh-Hans": "频道名称或链接，用逗号分隔（chollometro、@chollometro、https://t.me/chollometro）。仅限公开频道：从 Telegram 向所有人展示的 t.me/s/<名称> 页面读取，无需账号，最多每 5 分钟一次。",
+                "zh-Hant": "頻道名稱或連結，以逗號分隔（chollometro、@chollometro、https://t.me/chollometro）。僅限公開頻道：從 Telegram 向所有人展示的 t.me/s/<名稱> 頁面讀取，無需帳號，最多每 5 分鐘一次。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "chollometro, https://t.me/…"
+              },
+              "type": "string"
+            },
+            "maxItems": 20,
+            "x-filter": true
+          },
+          "botToken": {
+            "title": "Bot token (optional)",
+            "description": "For groups and chats: a bot of your own, made with @BotFather, added to them. It reads the groups it is in, the channels where it is an administrator and the messages sent to it. Use a bot only for this: the plugin becomes the only program reading its messages. Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Bot token (optional)",
+                "es": "Token de bot (opcional)",
+                "de": "Bot-Token (optional)",
+                "zh-Hans": "机器人令牌（可选）",
+                "zh-Hant": "機器人權杖（選填）"
+              },
+              "help": {
+                "en": "For groups and chats: a bot of your own, made with @BotFather, added to them. It reads the groups it is in, the channels where it is an administrator and the messages sent to it. Use a bot only for this: the plugin becomes the only program reading its messages.",
+                "es": "Para grupos y chats: un bot tuyo, creado con @BotFather y añadido a ellos. Lee los grupos donde está, los canales donde es administrador y los mensajes que le mandan. Usa un bot solo para esto: el plugin pasa a ser el único programa que lee sus mensajes.",
+                "de": "Für Gruppen und Chats: ein eigener Bot, mit @BotFather erstellt und dort hinzugefügt. Er liest die Gruppen, in denen er ist, die Kanäle, in denen er Administrator ist, und die Nachrichten an ihn. Nutze einen Bot nur dafür: Das Plugin wird das einzige Programm, das seine Nachrichten liest.",
+                "zh-Hans": "用于群组和聊天：你自己用 @BotFather 创建并加入其中的机器人。它读取所在群组、担任管理员的频道以及发给它的消息。请专门为此使用一个机器人：插件将成为唯一读取其消息的程序。",
+                "zh-Hant": "用於群組和聊天：你自己用 @BotFather 建立並加入其中的機器人。它讀取所在群組、擔任管理員的頻道以及傳給它的訊息。請專門為此使用一個機器人：外掛將成為唯一讀取其訊息的程式。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "botChats": {
+            "title": "Bot chats",
+            "description": "Empty: every chat the bot is in. Chat titles or @names, comma-separated; * matches anything, a leading ! leaves out.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Bot chats",
+                "es": "Chats del bot",
+                "de": "Chats des Bots",
+                "zh-Hans": "机器人聊天",
+                "zh-Hant": "機器人聊天"
+              },
+              "help": {
+                "en": "Empty: every chat the bot is in. Chat titles or @names, comma-separated; * matches anything, a leading ! leaves out.",
+                "es": "Vacío: todos los chats donde está el bot. Títulos o @nombres, separados por comas; * vale por cualquier cosa y un ! delante excluye.",
+                "de": "Leer: alle Chats, in denen der Bot ist. Chat-Titel oder @Namen, durch Kommas getrennt; * steht für beliebigen Text, ein vorangestelltes ! schließt aus.",
+                "zh-Hans": "留空：机器人所在的全部聊天。聊天标题或 @名称，用逗号分隔；* 匹配任意内容，开头加 ! 表示排除。",
+                "zh-Hant": "留空：機器人所在的全部聊天。聊天標題或 @名稱，以逗號分隔；* 可比對任何內容，開頭加 ! 表示排除。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "telegram/messages",
+                "list": "botChats"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "telegram/messages",
+                  "list": "botChats"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "keywords": {
+            "title": "Keywords",
+            "description": "Empty: every message. Words looked for in the message, comma-separated: a message stays if it has any; a leading - leaves out the ones that have it (lego, -duplo). Case and accents don’t matter, and a word matches at the start of a word (ssd finds «SSDs»).",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Keywords",
+                "es": "Palabras clave",
+                "de": "Stichwörter",
+                "zh-Hans": "关键词",
+                "zh-Hant": "關鍵字"
+              },
+              "help": {
+                "en": "Empty: every message. Words looked for in the message, comma-separated: a message stays if it has any; a leading - leaves out the ones that have it (lego, -duplo). Case and accents don’t matter, and a word matches at the start of a word (ssd finds «SSDs»).",
+                "es": "Vacío: todos los mensajes. Palabras que se buscan en el mensaje, separadas por comas: queda el mensaje que tenga alguna; un - delante deja fuera los que la tengan (lego, -duplo). Da igual mayúsculas y tildes, y la palabra casa al principio de palabra (ssd encuentra «SSDs»).",
+                "de": "Leer: alle Nachrichten. Wörter, die in der Nachricht gesucht werden, durch Kommas getrennt: Eine Nachricht bleibt, wenn sie eines davon enthält; ein vorangestelltes - schließt die aus, die es enthalten (lego, -duplo). Groß-/Kleinschreibung und Akzente egal; ein Wort passt am Wortanfang (ssd findet „SSDs“).",
+                "zh-Hans": "留空：全部消息。在消息中查找的词，用逗号分隔：含有其中任一词的消息会保留；开头加 - 则排除含有该词的消息（lego, -duplo）。不区分大小写和重音。",
+                "zh-Hant": "留空：全部訊息。在訊息中尋找的詞，以逗號分隔：含有其中任一詞的訊息會保留；開頭加 - 則排除含有該詞的訊息（lego, -duplo）。不分大小寫與重音。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "ssd, portátil, -funda"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "watchWords": {
+            "title": "Tell me about",
+            "description": "Words you watch for, written like the keywords. A new message with one of them is marked, keeps the latest-message tile and raises an alert on the screens (with a chime on those with sound) while it is less than an hour old. Not for messages marked sold out.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Tell me about",
+                "es": "Avisarme de",
+                "de": "Melde mir",
+                "zh-Hans": "提醒我",
+                "zh-Hant": "提醒我"
+              },
+              "help": {
+                "en": "Words you watch for, written like the keywords. A new message with one of them is marked, keeps the latest-message tile and raises an alert on the screens (with a chime on those with sound) while it is less than an hour old. Not for messages marked sold out.",
+                "es": "Palabras que vigilas, escritas como las palabras clave. Un mensaje nuevo con alguna se marca, se queda la tesela del último mensaje y da un aviso en las pantallas (con un timbre en las que tienen sonido) mientras tenga menos de una hora. No en los marcados como agotados.",
+                "de": "Wörter, auf die du achtest, geschrieben wie die Stichwörter. Eine neue Nachricht mit einem davon wird markiert, behält die Kachel der neuesten Nachricht und löst auf den Bildschirmen einen Hinweis aus (mit Klang, wo es Ton gibt), solange sie jünger als eine Stunde ist. Nicht bei als ausverkauft markierten.",
+                "zh-Hans": "你关注的词，写法与关键词相同。含有其中任一词的新消息会被标记、占用最新消息方块，并在一小时内于屏幕上发出提醒（有声音的屏幕会响铃）。已标记售罄的消息除外。",
+                "zh-Hant": "你關注的詞，寫法與關鍵字相同。含有其中任一詞的新訊息會被標記、占用最新訊息方塊，並在一小時內於螢幕上發出提醒（有聲音的螢幕會響鈴）。已標記售罄的訊息除外。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "lavavajillas, -reacondicionado"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "maxAgeMs": {
+            "title": "Hide messages older than",
+            "description": "0: as many as each channel shows (about the last 20) and the bot keeps (3 days).",
+            "default": 172800000,
+            "x-ui": {
+              "label": {
+                "en": "Hide messages older than",
+                "es": "Ocultar mensajes de hace más de",
+                "de": "Nachrichten ausblenden, die älter sind als",
+                "zh-Hans": "隐藏早于此时间的消息",
+                "zh-Hant": "隱藏早於此時間的訊息"
+              },
+              "help": {
+                "en": "0: as many as each channel shows (about the last 20) and the bot keeps (3 days).",
+                "es": "0: tantos como enseñe cada canal (unos 20 últimos) y guarde el bot (3 días).",
+                "de": "0: so viele, wie jeder Kanal zeigt (etwa die letzten 20) und der Bot behält (3 Tage).",
+                "zh-Hans": "0：每个频道显示的全部（约最近 20 条）及机器人保留的（3 天）。",
+                "zh-Hant": "0：每個頻道顯示的全部（約最近 20 則）及機器人保留的（3 天）。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [
+    {
+      "id": "deals",
+      "name": {
+        "en": "Deals",
+        "es": "Chollos",
+        "de": "Schnäppchen",
+        "zh-Hans": "优惠",
+        "zh-Hant": "優惠"
+      },
+      "icon": "tag",
+      "widgets": [
+        "telegram/latest",
+        "telegram/list"
+      ],
+      "layouts": [
+        "wide",
+        "square",
+        "tall"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-telegram/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-telegram#readme"
+  },
+  "resources": {
+    "memoryMb": 40,
+    "cpu": "low",
+    "note": {
+      "en": "The pictures of the latest messages, decoded at the tile’s size.",
+      "es": "Las fotos de los últimos mensajes, decodificadas al tamaño de la tesela.",
+      "de": "Die Bilder der neuesten Nachrichten, in Kachelgröße dekodiert.",
+      "zh-Hans": "最新消息的图片，按方块尺寸解码。",
+      "zh-Hant": "最新訊息的圖片，依方塊尺寸解碼。"
+    }
+  }
+}
