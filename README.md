@@ -40,7 +40,7 @@ Chollometro's own channel is `chollometro` ([t.me/chollometro](https://t.me/chol
 ## What it does on your machine
 
 - **Internet**: `t.me` for the channels' pages; `cdn1.telesco.pe` to `cdn5.telesco.pe`, Telegram's picture servers, for their pictures; `api.telegram.org` with a bot only. Nothing else.
-- **What it sends**: the channels' names, in their pages' addresses; with a bot, its token to `api.telegram.org` (where the Bot API asks for it). Every request says it is Kiosko's (`kiosko-plugin-telegram/0.1.0 Kiosko (+https://kioskolcd.dev)`) and carries nothing about you.
+- **What it sends**: the channels' names, in their pages' addresses; with a bot, its token to `api.telegram.org` (where the Bot API asks for it). Every request says it is Kiosko's (`kiosko-plugin-telegram/0.1.1 Kiosko (+https://kioskolcd.dev)`) and carries nothing about you.
 - **How often**: each channel's page **at most every 5 minutes**, one channel after another, whatever the source's interval and however many widgets and profiles show it; the bot at most every minute. After a failure the wait doubles, up to an hour; when Telegram answers *429 Too Many Requests* (or 503) it is left alone until the time it names. Pictures are downloaded once each, the first few at a time. It never gets round a limit: no browser pretending, no rotating addresses.
 - **What it keeps**, in Kiosko's cache folder (in RAM on Linux, gone at a restart; on disk on macOS and Windows), readable by your user alone: each channel's last page (its 20 or so latest posts); the bot's messages, **at most 200 and none older than 3 days**; and the pictures shown, at most 60, none older than 3 days. Messages are never written to the log: what is logged is a channel that can't be read, or the bot's error, said once when it changes and never with the token.
 - With **Watch for alerts without a widget** (Settings → Data sources → Telegram) off, the default, nothing is read while none of your pages has a widget of the plugin.
@@ -51,6 +51,8 @@ Chollometro's own channel is `chollometro` ([t.me/chollometro](https://t.me/chol
 ### Latest message — `telegram/latest`
 
 The newest message, big: its picture, its headline, the **price in the accent colour** with the one before struck through and how much less (`-38%`), a line about it, the channel and how long ago, and a **QR code** that opens the deal (or the post) on your phone. Picture, words and code side by side on a wide tile; the picture on top on a square or tall one; on a strip, the headline and the price. A message with a word you watch for, less than half an hour old, comes first, gets a bar in the accent colour and keeps the tile. On a touch screen, **a tap shows the next one** (with `2/6` in the corner), and after the last, the newest again.
+
+With **Go through the latest** above 1 it shows the newest few **in turn**, one at a time, each for *Next one every*; a fresh watched one still stays. Changes come on the wall clock's beat, as a tile's turns do: in a tile it shares with other widgets, make the step its turn times the number of widgets (turns of 30 s and two widgets: 1 min), and each time its turn comes back it brings the next one, skipping none.
 
 ![Latest message](docs/latest.png) ![Square, in Spanish](docs/latest-square.png) ![Small, in German](docs/latest-small.png)
 
@@ -64,6 +66,8 @@ The newest message, big: its picture, its headline, the **price in the accent co
 | `showPhoto` | The message's picture (or its video's or link's) | `true` |
 | `showQr` | The QR code | `true` |
 | `qrLink` | What the code opens: the message's own link (`message`: the deal, the article) or the message on Telegram (`telegram`) | `message` |
+| `cycle` | Go through the latest: how many of the newest it shows in turn, 1 to 10; 1: always the newest | `1` |
+| `cycleMs` | Next one every: how long each one stays while it goes through them | 1 min |
 
 ### Messages — `telegram/list`
 

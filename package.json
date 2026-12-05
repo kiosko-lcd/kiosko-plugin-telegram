@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-telegram",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Telegram channels and chats on the panel: the latest posts of public channels (deal channels such as Chollometro, news, announcements) and, with a bot of yours, the messages of the groups and chats it is in. Filtered by your keywords, with the price picked out and a QR code to open the post on your phone; a post with a word you watch for can take the screen.",
   "type": "module",
   "license": "MIT",
