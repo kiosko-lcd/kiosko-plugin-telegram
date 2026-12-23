@@ -15,7 +15,7 @@ import { demoData } from './demo.ts';
 import { current, cycleIndex, latest, latestOptions, layoutOf, redrawEvery } from './latest.ts';
 import { defaultsOf } from '@kiosko/sdk';
 import { ordered } from './pick.ts';
-import { list } from './list.ts';
+import { list, planOf } from './list.ts';
 import { BOT_AT, botChats, chollometro, dataOf, paintEverything, plain, src } from './paint-cases.ts';
 import { decodePicture } from './qr-decode.ts';
 import { MIN, NOW, PAGES, loadPicture, photoPng } from './test-helpers.ts';
@@ -147,4 +147,16 @@ test('when a tile shows: a fresh watched one is urgent; nothing to show passes t
   assert.equal(widgetState(latest, 'empty', { sources: src(dataOf(old.map(({ watched: _w, ...m }) => m))), now: NOW, options: { onlyWatched: true } }), true);
   assert.equal(widgetState(list, 'empty', { sources: src(dataOf([])), now: NOW }), true);
   assert.equal(widgetState(list, 'empty', { sources: src(chollometro()), now: NOW, options: { chats: ['chollometro'] } }), false);
+});
+
+test('the list on a bar: two columns, the newest down the first, and a tap opens the one touched', async () => {
+  const box = { x: 0, y: 0, w: 1880, h: 390 };
+  const plan = planOf(box, 6, { rows: 0, layout: 'auto' } as never);
+  assert.deepEqual(plan.rows.map((r) => r.x > box.w / 2), [false, false, false, true, true, true]);
+  const five = planOf(box, 9, { rows: 5, layout: 'auto' } as never);
+  assert.deepEqual([five.shown, five.hidden, !!five.more], [5, 4, true]);
+  const keys = demoData(NOW).messages.map((m) => m.key);
+  for (const [fx, i] of [[0.2, 0], [0.8, 3]] as const) assert.deepEqual(await tapWidget(list, { fx, fy: 0.1 }, { size: { w: box.w, h: box.h } }), { view: { key: keys[i] } });
+  // In a column the headlines go on to a second line instead of being cut.
+  assert.ok(!renderWidget(list, { size: { w: 430, h: 1200 } }).texts.some((t) => t.startsWith('ASUS') && t.endsWith('…')));
 });

@@ -22,7 +22,7 @@ export interface CardOptions {
 export const qrTarget = (m: Message, o: Pick<CardOptions, 'qrLink'>): string | undefined => (o.qrLink === 'telegram' ? (m.post ?? m.link) : (m.link ?? m.post));
 
 export interface CardLayout {
-  mode: 'tiny' | 'wide' | 'tall';
+  mode: 'tiny' | 'wide' | 'tall' | 'column';
   photo: Box | null;
   text: Box;
   qr: Box | null;
@@ -50,6 +50,18 @@ export function cardLayout(box: Box, o: { showPhoto: boolean; showQr: boolean },
       photo: withPhoto ? { x: box.x, y: box.y, w: photoW, h: box.h } : null,
       text: { x, y: box.y, w: textW(), h: box.h },
       qr: withQr ? { x: box.x + box.w - qrSide, y: box.y + Math.round((box.h - qrSide) / 2), w: qrSide, h: qrSide } : null,
+    };
+  }
+  if (box.h >= box.w * 1.7) {
+    // A column: picture, words and code one under another, each as wide as the tile.
+    const photoH = withPhoto ? Math.round(Math.min(box.h * 0.4, box.w * 1.1)) : 0;
+    const qrSide = withQr ? Math.round(Math.min(box.h * 0.24, box.w * 0.8)) : 0;
+    const top = box.y + (withPhoto ? photoH + gap : 0);
+    return {
+      mode: 'column',
+      photo: withPhoto ? { x: box.x, y: box.y, w: box.w, h: photoH } : null,
+      text: { x: box.x, y: top, w: box.w, h: box.y + box.h - top - (withQr ? qrSide + gap : 0) },
+      qr: withQr ? { x: box.x + Math.round((box.w - qrSide) / 2), y: box.y + box.h - qrSide, w: qrSide, h: qrSide } : null,
     };
   }
   if (box.h < 200) withPhoto = false;
@@ -134,16 +146,16 @@ export function paintCard(g: Graphics, ctx: Ctx, m: Message, o: CardOptions, ext
   if (lay.mode === 'tiny') return paintTiny(g, ctx, m, clear(lay.text));
   // In a tall card the code sits at the bottom right of the words: they keep to its left.
   const text = lay.mode === 'tall' && lay.qr ? { ...lay.text, w: lay.text.w - lay.qr.w - clamp(Math.round(box.w * 0.04), 6, 14) } : lay.text;
-  paintWords(g, ctx, m, clear(text), extras.counter);
+  paintWords(g, ctx, m, clear(text), extras.counter, lay.mode === 'column' ? 6 : 3);
 }
 
-/** Headline, price, detail and the line of where and when, in `area`. */
-function paintWords(g: Graphics, ctx: Ctx, m: Message, area: Box, counter: string | undefined): void {
+/** Headline, price, detail and the line of where and when, in `area`; headline and detail on up to `most` lines each. */
+function paintWords(g: Graphics, ctx: Ctx, m: Message, area: Box, counter: string | undefined, most: number): void {
   const { kit, theme, locale } = ctx;
   const c = theme.colors;
   const fam = theme.fonts;
   const title = titleOf(ctx, m);
-  const base = clamp(Math.round(Math.min(area.h * 0.14, area.w * 0.085)), MIN_PX + 1, 40);
+  const base = clamp(Math.round(Math.min(area.h * (most > 3 ? 0.1 : 0.14), area.w * 0.085)), MIN_PX + 1, most > 3 ? 72 : 40);
   const small = clamp(Math.round(base * 0.74), MIN_PX, 26);
   const price = priceText(ctx, m);
   const priceMax = clamp(Math.round(base * 1.6), MIN_PX + 2, 72);
@@ -155,12 +167,12 @@ function paintWords(g: Graphics, ctx: Ctx, m: Message, area: Box, counter: strin
   // Lines for the headline and the detail: what is left after the price and the meta line.
   let room = area.h - priceLh - metaLh;
   const titleFont = { size: base, family: fam.sansBold };
-  const maxTitle = Math.max(1, Math.min(3, Math.floor(room / titleLh)));
+  const maxTitle = Math.max(1, Math.min(most, Math.floor(room / titleLh)));
   let lines = kit.wrapLines(g, title, area.w, maxTitle, titleFont);
   if (!lines.length) lines = [kit.truncate(g, title, area.w, titleFont)];
   room -= lines.length * titleLh;
   const detailFont = { size: small, family: fam.sans };
-  const detailLines = m.detail && m.detail !== title && room >= smallLh ? kit.wrapLines(g, m.detail, area.w, Math.min(3, Math.floor(room / smallLh)), detailFont) : [];
+  const detailLines = m.detail && m.detail !== title && room >= smallLh ? kit.wrapLines(g, m.detail, area.w, Math.min(most, Math.floor(room / smallLh)), detailFont) : [];
 
   let y = area.y + base * 0.98;
   for (const line of lines) {
