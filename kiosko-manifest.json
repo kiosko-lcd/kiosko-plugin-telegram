@@ -9,7 +9,7 @@
     "zh-Hans": "Telegram",
     "zh-Hant": "Telegram"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": {
     "en": "Telegram channels and chats on the panel: the latest posts of public channels (deal channels such as Chollometro, news, announcements) and, with a bot of yours, the messages of the groups and chats it is in. Filtered by your keywords, with the price picked out and a QR code to open the post on your phone; a post with a word you watch for can take the screen.",
     "es": "Canales y chats de Telegram en el panel: las últimas publicaciones de canales públicos (canales de chollos como Chollometro, noticias, avisos) y, con un bot tuyo, los mensajes de los grupos y chats donde está. Filtrados por tus palabras clave, con el precio destacado y un código QR para abrir la publicación en el móvil; una publicación con una palabra que vigilas puede ocupar la pantalla.",
@@ -108,7 +108,9 @@
           "hideSoldOut": true,
           "showPhoto": true,
           "showQr": true,
-          "qrLink": "message"
+          "qrLink": "message",
+          "cycle": 1,
+          "cycleMs": 60000
         },
         "x-ui": {},
         "type": "object",
@@ -273,6 +275,55 @@
               "message",
               "telegram"
             ]
+          },
+          "cycle": {
+            "title": "Go through the latest",
+            "description": "How many of the newest messages it shows in turn, one at a time; 1: always the newest. A watched one of the last half hour stays.",
+            "default": 1,
+            "x-ui": {
+              "label": {
+                "en": "Go through the latest",
+                "es": "Recorrer los últimos",
+                "de": "Die neuesten durchgehen",
+                "zh-Hans": "轮流显示最新",
+                "zh-Hant": "輪流顯示最新"
+              },
+              "help": {
+                "en": "How many of the newest messages it shows in turn, one at a time; 1: always the newest. A watched one of the last half hour stays.",
+                "es": "Cuántos de los mensajes más recientes muestra por turnos, de uno en uno; 1: siempre el más reciente. Uno vigilado de la última media hora se queda.",
+                "de": "Wie viele der neuesten Nachrichten nacheinander gezeigt werden, eine nach der anderen; 1: immer die neueste. Eine beobachtete der letzten halben Stunde bleibt.",
+                "zh-Hans": "轮流逐条显示最新的几条消息；1：始终显示最新一条。半小时内含关注词的消息会保持显示。",
+                "zh-Hant": "輪流逐則顯示最新的幾則訊息；1：始終顯示最新一則。半小時內含關注詞的訊息會保持顯示。"
+              }
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "cycleMs": {
+            "title": "Next one every",
+            "description": "How long each one stays. In a tile shared with other widgets, its turn times their number brings a new one each time it comes back (30 s and two widgets: 1 min).",
+            "default": 60000,
+            "x-ui": {
+              "label": {
+                "en": "Next one every",
+                "es": "Siguiente cada",
+                "de": "Nächste alle",
+                "zh-Hans": "切换间隔",
+                "zh-Hant": "切換間隔"
+              },
+              "help": {
+                "en": "How long each one stays. In a tile shared with other widgets, its turn times their number brings a new one each time it comes back (30 s and two widgets: 1 min).",
+                "es": "Cuánto se queda cada uno. En una tesela compartida con otros widgets, su turno por cuántos son trae uno nuevo cada vez que vuelve (30 s y dos widgets: 1 min).",
+                "de": "Wie lange jede bleibt. In einer Kachel mit anderen Widgets bringt ihr Takt mal deren Anzahl bei jeder Rückkehr eine neue (30 s und zwei Widgets: 1 min).",
+                "zh-Hans": "每条显示多久。与其他小组件共用一个格子时，设为轮换间隔乘以小组件数量，每次轮到时都会换一条（30 秒、两个小组件：1 分钟）。",
+                "zh-Hant": "每則顯示多久。與其他小工具共用一個格子時，設為輪換間隔乘以小工具數量，每次輪到時都會換一則（30 秒、兩個小工具：1 分鐘）。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 5000,
+            "maximum": 3600000
           }
         }
       },
